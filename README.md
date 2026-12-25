@@ -1,71 +1,89 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" width="260" alt="nogif logo">
+  </picture>
+</p>
+
 <div align="center">
 
-# <picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg"><img src="assets/logo.svg" width="240" alt="nogif"></picture>
+# Animated terminal demos for your README
 
 </div>
 
-<p align="center"><b>Terminal demos for your README, without the GIF.</b></p>
+<p align="center">Turn real terminal commands into one small, sharp SVG. No GIF needed.<br>Light and dark mode included. CI tells you when the demo goes out of date.</p>
 
 <p align="center">
   <a href="https://github.com/aijacob/nogif/actions/workflows/ci.yml"><img src="https://github.com/aijacob/nogif/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
-  <a href="https://github.com/aijacob/nogif/releases/latest"><img src="https://img.shields.io/github/v/release/aijacob/nogif?color=8250df" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8250df" alt="MIT licence"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/node-20%2B-8250df" alt="Node 20 or newer"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/runtime_dependencies-0-8250df" alt="No runtime dependencies"></a>
 </p>
 
 <p align="center">
-  <a href="#try-it">Try it</a> &nbsp;|&nbsp;
-  <a href="#write-a-tape">Tapes</a> &nbsp;|&nbsp;
-  <a href="#demos-that-cannot-go-stale">Stale demo check</a> &nbsp;|&nbsp;
-  <a href="#light-and-dark">Themes</a> &nbsp;|&nbsp;
-  <a href="#github-action">GitHub Action</a> &nbsp;|&nbsp;
-  <a href="#agent-skill">Agent skill</a> &nbsp;|&nbsp;
-  <a href="#questions">Questions</a>
+  <a href="#quick-start">Quick start</a> &nbsp;|&nbsp;
+  <a href="#script-a-terminal-demo-with-a-tape">Tapes</a> &nbsp;|&nbsp;
+  <a href="#catch-out-of-date-demos-in-ci">CI check</a> &nbsp;|&nbsp;
+  <a href="#light-and-dark-mode-themes">Themes</a> &nbsp;|&nbsp;
+  <a href="#nogif-compared-with-vhs-asciinema-svg-term-and-termsvg">Compare</a> &nbsp;|&nbsp;
+  <a href="#frequently-asked-questions">Questions</a>
 </p>
 
 <p align="center">
-  <img src="assets/hero.svg" alt="A terminal types npm test and three test files pass, then npm run build shows a progress bar and a table of file sizes. Captions read: nogif runs your real commands and draws the terminal. The result is an SVG: sharp at any size, small enough to commit.">
+  <img src="assets/hero.svg" alt="Animated terminal demo made with nogif. npm test runs and three test files pass, then npm run build shows a progress bar and a table of file sizes.">
 </p>
 
-A GIF of your terminal is blurry on a good screen, slow to load, stuck in one colour scheme, and wrong from the day your output changes.
+**nogif is a free, open source command line tool that turns terminal commands into an animated SVG for a GitHub README or a documentation site.** It runs your commands for real, types them out on screen, and writes one image file. You don't need a screen recorder, ffmpeg or a browser, and the only thing to install is Node.
 
-nogif takes the commands you want to show, runs them for real, and writes one small SVG file. It plays in any README, stays sharp at any zoom, and follows the reader's light or dark mode. The picture above is under 30 kB and was made by nogif from [a short script](examples/hero.tape).
+Use it instead of a terminal GIF when you want a demo that:
 
-Then `nogif check` runs in CI and fails the build when your commands no longer print what the picture shows.
+- stays sharp at any zoom, because the text is drawn as text
+- follows the reader's light or dark mode from a single file
+- is small enough to commit (the one above is under 30 kB)
+- can be made again with one command when your tool changes
+- fails the build when it no longer shows what your commands print
 
-## Try it
+## Quick start
+
+Run this in your project's folder:
 
 ```bash
-npx nogif "npm test"
+npx github:aijacob/nogif "npm test"
 ```
 
-That runs `npm test` in the current folder, writes `demo.svg`, and prints the line to paste into your README:
+It runs `npm test`, writes `demo.svg`, and prints the line to paste into your README:
 
 ```md
 ![my-tool](demo.svg)
 ```
 
-There is nothing to install first: no screen recorder, no ffmpeg, no browser. It needs Node 20 or newer.
-
-Several commands, a title and a theme:
+To type less, install the command once. The rest of this page assumes you did:
 
 ```bash
-npx nogif "git status" "git log --oneline -5" --title my-tool --theme dracula
+npm install -g github:aijacob/nogif
 ```
 
-## Why this exists
+Now show several commands, with a title and a theme:
 
-| A GIF or a video of your terminal | The same demo from nogif |
+```bash
+nogif "git status" "git log --oneline -5" --title my-tool --theme dracula
+```
+
+nogif needs Node 20 or newer, and git to install from GitHub. It runs on macOS, Linux and Windows, with [some limits on Windows](#limits).
+
+## Why use an SVG instead of a terminal GIF?
+
+| A GIF or video of your terminal | An animated SVG from nogif |
 | --- | --- |
 | Blurry when zoomed, or on a sharp screen | Text drawn as text: sharp at any size |
 | Often several megabytes | Usually 10 to 40 kB, about a quarter of that when served compressed |
 | One colour scheme | Follows light and dark mode |
 | Recorded by hand, with typos, waiting and retakes | Written down once, typed for you, the same every time |
 | Out of date as soon as the output changes, and nobody notices | `nogif check` fails the build |
-| Needs a recorder, a video encoder or a headless browser | `npx nogif`, no dependencies |
+| Needs a screen recorder or a video encoder | Needs Node, and has no dependencies |
 | Shows whatever was on your screen | Hides your home folder path and anything that looks like a key |
 
-## Write a tape
+## Script a terminal demo with a tape
 
 For more than a couple of commands, write a tape: a short text file that says what to run and how the demo should look. This is the whole tape behind the picture at the top:
 
@@ -87,8 +105,8 @@ $ npm run build
 ```
 
 ```bash
-npx nogif init         # writes a starter demo.tape
-npx nogif demo.tape    # runs it and writes demo.svg next to it
+nogif init         # writes a starter demo.tape
+nogif demo.tape    # runs it and writes demo.svg next to it
 ```
 
 | Line | What it does |
@@ -111,23 +129,23 @@ Three things worth knowing:
 - **Each command gets its own shell**, in the folder the tape is in. `cd` and `export NAME=value` are remembered from one line to the next.
 - **A tape runs commands on your machine**, exactly like a shell script. Read a tape before you run one you did not write.
 
-## Demos that cannot go stale
+## Catch out of date demos in CI
 
-![A terminal runs npx nogif check. One demo is fresh, one is stale: its command now prints a flag called --to where the picture still shows --target. Then npx nogif check --update redoes it.](assets/check.svg)
+![A terminal runs nogif check. One demo is fresh, one is stale: its command now prints a flag called --to where the picture still shows --target. Then nogif check --update redoes it.](assets/check.svg)
 
 Every SVG made from a tape carries a fingerprint of what its commands printed. `nogif check` runs your tapes again and compares:
 
 ```bash
-npx nogif check            # every .tape under the current folder
-npx nogif check docs       # or only some folders or tapes
-npx nogif check --update   # redo the ones that are out of date
+nogif check            # every .tape under the current folder
+nogif check docs       # or only some folders or tapes
+nogif check --update   # redo the ones that are out of date
 ```
 
 It exits with 1 when a demo is stale or missing, so it can guard a pull request. In GitHub Actions:
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: aijacob/nogif@v1
+- uses: aijacob/nogif@main
 ```
 
 Some output is different on every run without being wrong: how long a build took, today's date, a commit id. Mark those in the tape and the check looks past them:
@@ -141,7 +159,7 @@ Some output is different on every run without being wrong: how long a build took
 
 Only what the commands print is compared, as plain text. Timing, colours and the look of the picture are not, so the check gives the same answer on your laptop and in CI. The demos in this README are checked this way [on every push](.github/workflows/ci.yml).
 
-## Programs that ask questions
+## Record interactive command line programs
 
 ![A terminal runs node create.js. The program asks for a project name and whether to add a test setup. Both answers are typed in, and the project is created.](assets/interactive.svg)
 
@@ -157,21 +175,21 @@ $ node create.js
 
 `@wait` holds until the text appears, `@send` types into the running program, and `@key` presses a key such as `enter`, `down`, `tab` or `ctrl+c`. Full-screen programs such as pagers and editors are drawn too.
 
-## Light and dark
+## Light and dark mode themes
 
 ![The same five lines of terminal output drawn in twelve themes: github-light, github-dark, dracula, nord, one-dark, tokyo-night, catppuccin, catppuccin-latte, gruvbox, solarized-dark, solarized-light and monokai.](assets/themes.svg)
 
 The default theme is `auto`: GitHub's light colours on a light page and its dark colours on a dark one, in a single file. `catppuccin-auto` and `solarized-auto` are pairs as well. Any theme above can be used on its own:
 
 ```bash
-npx nogif "npm test" --theme tokyo-night
-npx nogif themes       # lists them all
+nogif "npm test" --theme tokyo-night
+nogif themes       # lists them all
 ```
 
 Chrome, Edge and Firefox pick the side that matches the page the picture sits on. Older versions of Safari always show the light side. If you want full control, ask for two files and use GitHub's own way of switching between them:
 
 ```bash
-npx nogif demo.tape --split    # also writes demo-light.svg and demo-dark.svg
+nogif demo.tape --split    # also writes demo-light.svg and demo-dark.svg
 ```
 
 ```html
@@ -183,25 +201,25 @@ npx nogif demo.tape --split    # also writes demo-light.svg and demo-dark.svg
 
 For readers who have asked their system for less motion, the file says to show the last frame as a still picture.
 
-## Still pictures
+## Terminal screenshots as SVG
 
 ```bash
-npx nogif "npm test" --static                      # one frame: the final screen
-git log --oneline --color=always -8 | npx nogif -  # a picture of output you already have
+nogif "npm test" --static                      # one frame: the final screen
+git log --oneline --color=always -8 | nogif -  # a picture of output you already have
 ```
 
 Programs usually drop their colours when their output is piped, which is why the second line asks for them. The first form does not need that.
 
-## Recordings you already have
+## Convert asciinema recordings to SVG
 
 nogif reads [asciinema](https://asciinema.org) recordings (`.cast`, versions 1 to 3) and can write them:
 
 ```bash
-npx nogif session.cast               # turn a recording into an SVG
-npx nogif demo.tape --cast demo.cast # keep the session as a recording as well
+nogif session.cast               # turn a recording into an SVG
+nogif demo.tape --cast demo.cast # keep the session as a recording as well
 ```
 
-## Options
+## Command line options
 
 <details>
 <summary><b>Every option of the command line</b></summary>
@@ -264,14 +282,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # install whatever your tapes need to run, then:
-      - uses: aijacob/nogif@v1
+      - uses: aijacob/nogif@main
         with:
           path: docs        # optional: tapes or folders, separated by spaces
 ```
 
 The job fails when a demo no longer matches its commands, and the log shows the lines that changed. To have the demos redone for you instead, run the action with `update: true` and commit the result in a later step.
 
-## Agent skill
+## Agent skill for coding agents
 
 A coding agent can make the demo for a project it has just built, and check the demos before it opens a pull request. The skill teaches it how:
 
@@ -281,7 +299,11 @@ npx skills add aijacob/nogif
 
 For scripts and agents, `--json` prints one summary instead of text: the files written, their size, the exit code of each command, and any warnings.
 
-## Use it from code
+## Use it as a JavaScript library
+
+```bash
+npm install github:aijacob/nogif
+```
 
 ```js
 import fs from 'node:fs';
@@ -310,55 +332,66 @@ fs.writeFileSync('demo.svg', render(recording, { theme: 'nord' }));
 - **Long sessions make big files.** A demo is best kept under a minute. nogif tells you when a file gets large for a README.
 - **No GIF and no video.** That is the point, but if you need an MP4 for social media, use a recorder.
 
-## Compared with other tools
+## nogif compared with VHS, asciinema, svg-term and termsvg
 
-There are good tools around this. A fair summary, as of December 2026:
+| | nogif | [VHS](https://github.com/charmbracelet/vhs) | [asciinema](https://asciinema.org) with [svg-term-cli](https://github.com/marionebl/svg-term-cli) | [termsvg](https://github.com/MrMarble/termsvg) |
+| --- | --- | --- | --- | --- |
+| What you get | Animated SVG, still SVG, asciinema file | GIF, MP4, WebM, PNG frames | Animated SVG | Animated SVG, asciinema file |
+| How you make it | One command, or a script | A script | You record a live session | You record a live session |
+| What it needs | Node | ttyd and ffmpeg | asciinema and Node | One binary |
+| Light and dark mode in one file | Yes | No, a GIF has fixed colours | Not documented | Not documented |
+| Out of date demos | `nogif check` finds and redoes them | Can write a text file for you to compare | Not documented | Not documented |
 
-- **[VHS](https://github.com/charmbracelet/vhs)** is the closest in spirit: a script goes in, a demo comes out. It drives a real terminal in a headless browser and encodes the frames, so it needs ttyd and ffmpeg and gives you a GIF, MP4 or WebM. It can show any font and any terminal feature, exactly as a real terminal draws it. nogif needs nothing installed and gives you an SVG.
-- **[asciinema](https://asciinema.org)** records what you do, live. Converters such as svg-term-cli, agg and asg turn a recording into an SVG or a GIF. That is the right choice for showing a real session as it happened. nogif reads those recordings too.
-- **termtosvg, termsvg and ttysvg** record a live session straight to SVG.
+This is taken from each project's own README in late 2026, so look there for anything newer.
 
-What nogif adds is the part after the recording: the picture knows what it shows, so a build can fail when that stops being true.
+Pick VHS when you need a GIF or a video, or your own font in the picture. Pick asciinema when you want to show a live session as it happened. Pick nogif when the demo lives in a README and should stay true as the code changes.
 
-## Questions
+## Frequently asked questions
 
 <details>
-<summary><b>Will it play on GitHub? On npm?</b></summary>
+<summary><b>How do I add a terminal demo to a GitHub README?</b></summary>
+
+Run `npx github:aijacob/nogif "your command"` in your project, commit the `demo.svg` it writes, and add `![my-tool](demo.svg)` to the README. GitHub shows it like any other image, and the animation plays by itself.
+
+</details>
+
+<details>
+<summary><b>Do animated SVG files play in a GitHub README?</b></summary>
 
 Yes. It is an ordinary image, so the Markdown line `![my-tool](demo.svg)` is all it takes. GitHub, npm, GitLab and most documentation sites show SVG images with their animation.
 
 </details>
 
 <details>
-<summary><b>Is the demo real or faked?</b></summary>
+<summary><b>Does it run the commands, or fake the output?</b></summary>
 
 The commands run and the output is theirs. Three things are edited, and all three can be changed: the typing is simulated, long silences are shortened, and private details are hidden. If you want to print text without running anything, a `>` line does that, and it is visible in the tape.
 
 </details>
 
 <details>
-<summary><b>My output has timings in it. Will the check fail every time?</b></summary>
+<summary><b>My output has timings in it. Will the CI check fail every time?</b></summary>
 
 Not once you say so. `@volatile durations` covers values such as `1.2s` and `340 ms`. When a check fails and only numbers differ, nogif suggests this line itself.
 
 </details>
 
 <details>
-<summary><b>What exactly gets hidden?</b></summary>
+<summary><b>Does it hide passwords and API keys?</b></summary>
 
 The path of your home folder becomes `~`. Common key formats (GitHub, npm, AWS, Slack and similar tokens) and values next to names such as `password`, `token` or `api_key` become dots. This covers the commands as they are typed as well as what they print. `@replace` in a tape hides anything else. `--no-redact` turns it all off. It is a safety net, not a guarantee, so still look at the picture before you publish it.
 
 </details>
 
 <details>
-<summary><b>Can I get the old GIF as well?</b></summary>
+<summary><b>Can nogif make a GIF or a video?</b></summary>
 
 Not from nogif. Use `--cast` to save the session as an asciinema recording, and any tool that reads those can make a GIF or a video from it.
 
 </details>
 
 <details>
-<summary><b>I already have tapes for VHS. Do they work?</b></summary>
+<summary><b>Can nogif run VHS tape files?</b></summary>
 
 No. Both tools call the file a tape, but the lines are written differently. nogif recognises a VHS tape, says so, and `nogif check` skips it, so the two can live in one repository.
 

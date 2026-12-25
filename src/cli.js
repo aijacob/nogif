@@ -59,7 +59,7 @@ A tape runs commands on your machine, exactly like a shell script.
 Read a tape before you run one you did not write.
 `;
 
-const STARTER = `# A tape is the script for your demo. Run it with: npx nogif demo.tape
+const STARTER = `# A tape is the script for your demo. Run it with: nogif demo.tape
 # Lines starting with $ are typed and run for real. Lines with @ are settings.
 
 @title my-tool
@@ -214,7 +214,7 @@ export async function main(argv, io = {}) {
         const rel = path.relative(cwd, file) || file;
         if (fs.existsSync(file)) { err.write(`${rel} already exists. Nothing was changed.\n`); return 2; }
         writeFile(file, STARTER);
-        say(`Wrote ${rel}. Edit it, then run: npx nogif ${rel}`);
+        say(`Wrote ${rel}. Edit it, then run: nogif ${rel}`);
         return 0;
       }
       if (inputs[0] === 'check') {
@@ -402,7 +402,7 @@ async function runCheck(tapes, { flags, say, warn, out, cwd, paint }) {
     }
   }
   if (flags.json) out.write(JSON.stringify({ ok: stale === 0, results }, null, 2) + '\n');
-  if (stale) say(`\n${stale} demo${stale === 1 ? ' is' : 's are'} out of date. To redo ${stale === 1 ? 'it' : 'them'}: npx nogif check --update`);
+  if (stale) say(`\n${stale} demo${stale === 1 ? ' is' : 's are'} out of date. To redo ${stale === 1 ? 'it' : 'them'}: nogif check --update`);
   return stale ? 1 : 0;
 }
 

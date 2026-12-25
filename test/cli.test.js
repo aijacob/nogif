@@ -236,7 +236,7 @@ test('check tells fresh from stale, shows what changed, and can update', async (
   assert.match(stale.out, /stale\s+demo\.svg\s+The commands print something different now\./);
   assert.match(stale.out, /\n {4}- one\n {4}\+ two\n/);
   assert.equal(stale.out.includes('same'), false, 'unchanged lines are not listed');
-  assert.match(stale.out, /1 demo is out of date\. To redo it: npx nogif check --update/);
+  assert.match(stale.out, /1 demo is out of date\. To redo it: nogif check --update/);
 
   const before = read(dir, 'demo.svg');
   const updated = await run(dir, ['check', '--update']);
