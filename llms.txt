@@ -2,7 +2,7 @@
 
 > nogif is a free, open source (MIT) command line tool that turns terminal commands into an animated SVG for a GitHub README or documentation site. It runs the commands for real, follows light and dark mode from one file, and can fail a CI build when a demo no longer matches what its commands print. It is an alternative to recording a terminal GIF.
 
-- Install: `npm install -g github:aijacob/nogif`, or run it once with `npx github:aijacob/nogif "npm test"`
+- Install: `npm install -g nogif`, or run it once with `npx nogif "npm test"`
 - Needs: Node 20 or newer. No runtime dependencies, no ffmpeg, no browser. Python 3 is used on macOS and Linux to open a real terminal.
 - Input: one or more commands, a `.tape` script, an asciinema `.cast` recording, or piped output
 - Output: animated SVG, still SVG, asciinema recording. It does not make GIF or video files.
