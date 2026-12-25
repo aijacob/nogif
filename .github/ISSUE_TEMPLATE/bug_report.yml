@@ -26,7 +26,7 @@ body:
     id: system
     attributes:
       label: System
-      description: The output of `npx nogif --version`, your Node version, and macOS, Linux, WSL or Windows.
+      description: The output of `nogif --version`, your Node version, and macOS, Linux, WSL or Windows.
       placeholder: nogif 1.0.0, Node 22, macOS 15
     validations:
       required: true

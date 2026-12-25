@@ -20,7 +20,7 @@ A tape runs its commands for real, on this machine, like a shell script.
 For one or two commands:
 
 ```bash
-npx --yes nogif "npm test" --title my-tool --json
+npx --yes github:aijacob/nogif "npm test" --title my-tool --json
 ```
 
 For anything more, write a tape. Save it next to the README as `demo.tape`:
@@ -39,7 +39,7 @@ $ npm run build
 ```
 
 ```bash
-npx --yes nogif demo.tape --json
+npx --yes github:aijacob/nogif demo.tape --json
 ```
 
 The JSON has `file`, `bytes`, `seconds`, `commands` (each with its exit `code`), `warnings` and `markdown`. Then:
@@ -77,14 +77,14 @@ Options on the command line win over the tape: `--theme`, `--cols`, `--static` (
 ## Check that demos are still true
 
 ```bash
-npx --yes nogif check --json
+npx --yes github:aijacob/nogif check --json
 ```
 
 This runs every `.tape` under the current folder again and compares what the commands print with what each SVG shows. Exit code 1 means at least one is `stale` or `missing`. Each result has `status` and `reason`. Run it without `--json` to see the lines that changed.
 
 When a demo is stale, find out why before you touch it:
 
-- The output changed on purpose (a new flag, a new message): run `npx --yes nogif check --update` and commit the new SVG with the change that caused it.
+- The output changed on purpose (a new flag, a new message): run `npx --yes github:aijacob/nogif check --update` and commit the new SVG with the change that caused it.
 - Only timings, dates or ids differ: add `@volatile durations` (or `dates`, `hashes`, a `/pattern/`) to the tape, then update.
 - The command now fails or prints something wrong: that is a bug the check just caught. Tell the user. Never update a demo to hide it.
 
@@ -93,8 +93,8 @@ Run the check before opening a pull request in a repository that has tapes.
 ## Other inputs
 
 ```bash
-some-command --color=always | npx --yes nogif - -o output.svg   # still picture of output
-npx --yes nogif session.cast                                    # asciinema recording to SVG
+some-command --color=always | npx --yes github:aijacob/nogif - -o output.svg   # still picture of output
+npx --yes github:aijacob/nogif session.cast                                    # asciinema recording to SVG
 ```
 
 ## Limits

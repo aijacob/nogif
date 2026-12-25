@@ -3,7 +3,7 @@
 @title old-port-site
 @size 76xauto
 @output ../assets/check.svg
-@replace "node ../../bin/nogif.js" "npx nogif"
+@replace "node ../../bin/nogif.js" "nogif"
 
 @hide
 $ node site/tools/stale.js

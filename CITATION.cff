@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: If you use nogif in your work, please cite it as below.
+title: "nogif: animated terminal demos for your README, as SVG"
+abstract: A command line tool that runs terminal commands and writes an animated SVG, and checks in CI that the picture still matches what the commands print.
+type: software
+authors:
+  - family-names: Jacob
+    given-names: Athul Iyju
+    email: aijacob@oldport.ae
+    website: https://athuliyjujacob.com
+repository-code: https://github.com/aijacob/nogif
+license: MIT
+version: 1.0.0
+date-released: "2026-12-25"
+keywords: [terminal, animated SVG, README, demo, command line, documentation, continuous integration]

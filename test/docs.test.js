@@ -101,7 +101,7 @@ test('the theme picture shows every theme, and the README names the pairs', () =
 
 test('what the README says about size is true', () => {
   const bytes = fs.statSync(new URL('../assets/hero.svg', import.meta.url)).size;
-  assert.match(readme, /The picture above is under 30 kB/);
+  assert.match(readme, /the one above is under 30 kB/);
   assert.ok(bytes < 30000, `assets/hero.svg is ${bytes} bytes`);
 });
 

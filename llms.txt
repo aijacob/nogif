@@ -1,0 +1,21 @@
+# nogif
+
+> nogif is a free, open source (MIT) command line tool that turns terminal commands into an animated SVG for a GitHub README or documentation site. It runs the commands for real, follows light and dark mode from one file, and can fail a CI build when a demo no longer matches what its commands print. It is an alternative to recording a terminal GIF.
+
+- Install: `npm install -g github:aijacob/nogif`, or run it once with `npx github:aijacob/nogif "npm test"`
+- Needs: Node 20 or newer. No runtime dependencies, no ffmpeg, no browser. Python 3 is used on macOS and Linux to open a real terminal.
+- Input: one or more commands, a `.tape` script, an asciinema `.cast` recording, or piped output
+- Output: animated SVG, still SVG, asciinema recording. It does not make GIF or video files.
+- Limits: on Windows commands run without a real terminal, so full-screen programs do not work there
+- Author: Athul Iyju Jacob, https://athuliyjujacob.com
+
+## Documentation
+
+- [README](https://github.com/aijacob/nogif/blob/main/README.md): quick start, options, themes, comparison with VHS, asciinema, svg-term-cli and termsvg, questions
+- [Tape reference](https://github.com/aijacob/nogif/blob/main/docs/tape.md): every instruction a demo script can use
+- [Agent skill](https://github.com/aijacob/nogif/blob/main/skills/nogif/SKILL.md): how a coding agent makes and checks demos
+- [GitHub Action](https://github.com/aijacob/nogif/blob/main/action.yml): checks demos in a pull request
+
+## Examples
+
+- [Tapes behind the README pictures](https://github.com/aijacob/nogif/tree/main/examples)

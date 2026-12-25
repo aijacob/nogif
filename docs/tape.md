@@ -11,9 +11,11 @@ $ npm test
 ```
 
 ```bash
-npx nogif init         # writes a starter demo.tape
-npx nogif demo.tape    # runs it and writes demo.svg next to it
+nogif init         # writes a starter demo.tape
+nogif demo.tape    # runs it and writes demo.svg next to it
 ```
+
+Install the command with `npm install -g github:aijacob/nogif`, or put `npx github:aijacob/nogif` where these examples say `nogif`.
 
 A tape runs commands on your machine, exactly like a shell script. Read a tape before you run one you did not write.
 
@@ -143,7 +145,7 @@ Without a real terminal (Windows), the typed text is still shown, and it reaches
 
 Redaction and `@replace` cover everything on screen, the commands as they are typed included. They never change what actually runs.
 
-`@volatile` changes nothing in the picture. It only tells the check which parts of the output are allowed to change. See [Demos that cannot go stale](../README.md#demos-that-cannot-go-stale).
+`@volatile` changes nothing in the picture. It only tells the check which parts of the output are allowed to change. See [Catch out of date demos in CI](../README.md#catch-out-of-date-demos-in-ci).
 
 ## A longer example
 
