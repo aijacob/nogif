@@ -1,0 +1,12 @@
+{
+  "name": "old-port-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A pretend project whose commands print the kind of output real tools print. The demos in the nogif README are recorded here.",
+  "type": "module",
+  "scripts": {
+    "test": "node tools/test.js",
+    "build": "node tools/build.js",
+    "deploy": "node tools/deploy.js"
+  }
+}

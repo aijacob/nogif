@@ -1,0 +1,77 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+  demos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: The pictures in the README match what their commands print
+        run: npm run demos:check
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Demos that match their commands must pass
+        uses: ./
+        with:
+          path: examples
+      - name: Make a demo, then change what its command prints
+        run: |
+          mkdir stale && cd stale
+          echo "console.log('one')" > say.js
+          printf '$ node say.js\n' > demo.tape
+          node ../bin/nogif.js demo.tape -q
+          echo "console.log('two')" > say.js
+      - name: A demo that no longer matches must fail
+        id: stale
+        continue-on-error: true
+        uses: ./
+        with:
+          path: stale
+      - run: test "${{ steps.stale.outcome }}" = failure
+      - name: Update must repair it
+        uses: ./
+        with:
+          path: stale
+          update: "true"
+      - name: And then it must pass
+        uses: ./
+        with:
+          path: stale
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: The published package works when installed somewhere else
+        run: |
+          npm pack --silent
+          mkdir "$RUNNER_TEMP/elsewhere" && cd "$RUNNER_TEMP/elsewhere"
+          npm init -y > /dev/null
+          npm install --silent "$GITHUB_WORKSPACE"/nogif-*.tgz
+          npx nogif "echo installed-fine" -q
+          grep -q installed-fine demo.svg

@@ -1,0 +1,70 @@
+{
+  "name": "nogif",
+  "version": "1.0.0",
+  "description": "Terminal demos for your README as small animated SVG. Runs your real commands, follows light and dark mode, and fails CI when the demo goes out of date. No screen recording, no ffmpeg, no GIF.",
+  "type": "module",
+  "bin": {
+    "nogif": "bin/nogif.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./types/index.d.ts",
+  "files": [
+    "bin",
+    "src",
+    "!src/**/__pycache__",
+    "types",
+    "skills",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demos": "node scripts/demos.js",
+    "demos:check": "node scripts/demos.js --check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "terminal",
+    "demo",
+    "readme",
+    "svg",
+    "animated-svg",
+    "gif",
+    "screencast",
+    "terminal-recorder",
+    "terminal-recording",
+    "asciinema",
+    "asciicast",
+    "vhs",
+    "cli",
+    "documentation",
+    "docs-as-code",
+    "ansi",
+    "ansi-to-svg",
+    "screenshot",
+    "dark-mode",
+    "github-action",
+    "agent-skill"
+  ],
+  "author": "Athul Iyju Jacob <aijacob@oldport.ae> (https://athuliyjujacob.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aijacob/nogif.git"
+  },
+  "bugs": "https://github.com/aijacob/nogif/issues",
+  "homepage": "https://github.com/aijacob/nogif#readme",
+  "devDependencies": {
+    "@xterm/addon-unicode11": "0.9.0",
+    "@xterm/headless": "6.0.0"
+  }
+}

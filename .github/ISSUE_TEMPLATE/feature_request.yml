@@ -1,0 +1,16 @@
+name: An idea
+description: Something nogif could do, or do better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to show?
+      description: The demo you want to make and what stops you today. A tape that should work, but does not, says it best.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it look?
+      description: An option, a tape instruction, or anything else you have in mind.

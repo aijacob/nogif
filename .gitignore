@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+# Made and removed again while the "check" demo is recorded
+examples/.work/
+__pycache__/
+*.pyc
+*.tgz

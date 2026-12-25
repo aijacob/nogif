@@ -1,0 +1,32 @@
+name: Something is drawn wrong, or does not work
+description: A demo looks different from your terminal, a command fails, or nogif stops with an error.
+labels: [bug]
+body:
+  - type: textarea
+    id: ran
+    attributes:
+      label: What you ran
+      description: The command, or the tape. Remove anything private first.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what you got
+      description: A screenshot of your own terminal next to the SVG is perfect.
+    validations:
+      required: true
+  - type: textarea
+    id: cast
+    attributes:
+      label: The recording
+      description: Add `--cast bug.cast` to the command and attach the file here. It holds exactly what the program printed, so the problem can be replayed on any machine. It is plain text, so look through it first.
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: The output of `npx nogif --version`, your Node version, and macOS, Linux, WSL or Windows.
+      placeholder: nogif 1.0.0, Node 22, macOS 15
+    validations:
+      required: true

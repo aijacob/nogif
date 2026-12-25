@@ -1,0 +1,25 @@
+name: nogif demo check
+description: Fail the build when a terminal demo in your README no longer matches what its commands print.
+author: Athul Iyju Jacob
+branding:
+  icon: terminal
+  color: purple
+inputs:
+  path:
+    description: Tapes or folders to check, separated by spaces. By default every .tape in the repository
+    default: .
+  update:
+    description: Redo the demos that are out of date instead of failing. Commit the changed files in a later step
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        NOGIF_PATH: ${{ inputs.path }}
+        NOGIF_UPDATE: ${{ inputs.update }}
+      run: |
+        args=()
+        if [ "$NOGIF_UPDATE" = "true" ]; then args+=(--update); fi
+        read -r -a paths <<< "$NOGIF_PATH"
+        node "$GITHUB_ACTION_PATH/bin/nogif.js" check "${paths[@]}" "${args[@]}"
