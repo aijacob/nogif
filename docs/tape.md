@@ -15,7 +15,7 @@ nogif init         # writes a starter demo.tape
 nogif demo.tape    # runs it and writes demo.svg next to it
 ```
 
-Install the command with `npm install -g github:aijacob/nogif`, or put `npx github:aijacob/nogif` where these examples say `nogif`.
+Install the command with `npm install -g nogif`, or put `npx nogif` where these examples say `nogif`.
 
 A tape runs commands on your machine, exactly like a shell script. Read a tape before you run one you did not write.
 

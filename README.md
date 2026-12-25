@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/aijacob/nogif/actions/workflows/ci.yml"><img src="https://github.com/aijacob/nogif/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
+  <a href="https://www.npmjs.com/package/nogif"><img src="https://img.shields.io/npm/v/nogif?color=8250df" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8250df" alt="MIT licence"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/node-20%2B-8250df" alt="Node 20 or newer"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/runtime_dependencies-0-8250df" alt="No runtime dependencies"></a>
@@ -48,7 +49,7 @@ Use it instead of a terminal GIF when you want a demo that:
 Run this in your project's folder:
 
 ```bash
-npx github:aijacob/nogif "npm test"
+npx nogif "npm test"
 ```
 
 It runs `npm test`, writes `demo.svg`, and prints the line to paste into your README:
@@ -60,7 +61,7 @@ It runs `npm test`, writes `demo.svg`, and prints the line to paste into your RE
 To type less, install the command once. The rest of this page assumes you did:
 
 ```bash
-npm install -g github:aijacob/nogif
+npm install -g nogif
 ```
 
 Now show several commands, with a title and a theme:
@@ -69,7 +70,7 @@ Now show several commands, with a title and a theme:
 nogif "git status" "git log --oneline -5" --title my-tool --theme dracula
 ```
 
-nogif needs Node 20 or newer, and git to install from GitHub. It runs on macOS, Linux and Windows, with [some limits on Windows](#limits).
+nogif needs Node 20 or newer. It runs on macOS, Linux and Windows, with [some limits on Windows](#limits).
 
 ## Why use an SVG instead of a terminal GIF?
 
@@ -145,7 +146,7 @@ It exits with 1 when a demo is stale or missing, so it can guard a pull request.
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: aijacob/nogif@main
+- uses: aijacob/nogif@v1.0.0
 ```
 
 Some output is different on every run without being wrong: how long a build took, today's date, a commit id. Mark those in the tape and the check looks past them:
@@ -282,7 +283,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # install whatever your tapes need to run, then:
-      - uses: aijacob/nogif@main
+      - uses: aijacob/nogif@v1.0.0
         with:
           path: docs        # optional: tapes or folders, separated by spaces
 ```
@@ -302,7 +303,7 @@ For scripts and agents, `--json` prints one summary instead of text: the files w
 ## Use it as a JavaScript library
 
 ```bash
-npm install github:aijacob/nogif
+npm install nogif
 ```
 
 ```js
@@ -351,7 +352,7 @@ Pick VHS when you need a GIF or a video, or your own font in the picture. Pick a
 <details>
 <summary><b>How do I add a terminal demo to a GitHub README?</b></summary>
 
-Run `npx github:aijacob/nogif "your command"` in your project, commit the `demo.svg` it writes, and add `![my-tool](demo.svg)` to the README. GitHub shows it like any other image, and the animation plays by itself.
+Run `npx nogif "your command"` in your project, commit the `demo.svg` it writes, and add `![my-tool](demo.svg)` to the README. GitHub shows it like any other image, and the animation plays by itself.
 
 </details>
 
