@@ -23,6 +23,15 @@ test('well-known kinds of keys are masked', () => {
     'AKIA' + 'IOSFODNN7EXAMPLE',
     'xoxb-' + '123456789012-abcdefghijkl',
     'npm_' + 'abcdefghijklmnopqrstuvwxyz0123456789',
+    'sk_' + 'live_a1B2c3D4e5F6g7H8i9J0k1L2',
+    'rk_' + 'test_a1B2c3D4e5F6g7H8i9J0k1L2',
+    'whsec_' + 'a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6',
+    'glpat-' + 'a1B2c3D4e5F6g7H8i9J0',
+    'hf_' + 'a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7',
+    'SG.' + 'a1B2c3D4e5F6g7H8i9J0k1.' + 'a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8s9T0u1V',
+    'GOCSPX-' + 'a1B2c3D4e5F6g7H8i9J0k1L2m3N4',
+    'ASIA' + 'IOSFODNN7EXAMPLE',
+    'xapp-' + '1-A0123456789-1234567890-abcdef0123',
     'eyJhbGciOiJIUzI1NiJ9.' + 'eyJzdWIiOiIxMjM0NTY3ODkwIn0.' + 'dozjgNryP4J3jVmNHl0w5N',
   ];
   for (const s of samples) {
@@ -39,8 +48,24 @@ test('values next to a name that says secret are masked, and the name stays', ()
   assert.equal(clean('DB_PASSWORD=s3cr3t-value other=fine'), 'DB_PASSWORD=' + MASK + ' other=fine');
 });
 
+test('a password inside an address is masked, and the rest stays', () => {
+  assert.equal(clean('postgres://admin:hunter2@db.example.test:5432/app'), `postgres://admin:${MASK}@db.example.test:5432/app`);
+  assert.equal(clean('redis://:hunter2@localhost:6379'), `redis://:${MASK}@localhost:6379`);
+  assert.equal(clean('git clone https://me:abc123@example.test/a.git'), `git clone https://me:${MASK}@example.test/a.git`);
+  assert.equal(clean('https://hooks.slack.com/' + 'services/T0123/B0123/a1B2c3D4e5'), `https://hooks.slack.com/services/${MASK}`);
+});
+
+test('the key in an authorization header is masked, and its kind stays', () => {
+  assert.equal(clean('curl -H "Authorization: Bearer a1b2c3d4e5f6g7h8i9"'), `curl -H "Authorization: Bearer ${MASK}"`);
+  assert.equal(clean('authorization: Basic dXNlcjpwYXNzd29yZA=='), `authorization: Basic ${MASK}`);
+  assert.equal(clean('sent bearer a1b2c3d4e5f6g7h8i9 to the server'), `sent bearer ${MASK} to the server`);
+  assert.equal(clean('token: Bearer a1b2c3d4e5f6g7h8i9').includes('a1b2'), false);
+});
+
 test('ordinary text is not touched', () => {
-  for (const s of ['12 tests passed in 0.4s', 'token expired, please log in', 'password: ', 'key=ab', 'commit 3f2a9c1 by sk-8', 'https://example.test/a?b=c', 'secret santa list', 'tokens: 12']) {
+  for (const s of ['12 tests passed in 0.4s', 'token expired, please log in', 'password: ', 'key=ab', 'commit 3f2a9c1 by sk-8', 'https://example.test/a?b=c', 'secret santa list', 'tokens: 12',
+    'http://localhost:3000/@me/app', 'https://example.test:8080/a@b', 'git@github.com:me/app.git', 'ssh://git@example.test:22/app',
+    'Bearer authentication-required', 'curl -H "Authorization: Bearer $GITHUB_TOKEN"', 'postgres://me:$DB_PASSWORD@localhost/app', 'basic internationalization', 'hf_hub_download', 'sk_live_', 'see hooks.slack.com/services']) {
     assert.equal(clean(s), s, s);
   }
 });

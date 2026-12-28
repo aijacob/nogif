@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- More private details are hidden by default: Stripe, GitLab, Hugging Face, SendGrid and Google client keys, temporary AWS keys, Slack app tokens and webhook addresses, passwords inside addresses, and the key in an `Authorization` header.
+
 ## 1.0.0
 
 The first release runs commands, or a tape, and writes an animated SVG that plays in a README. It needs no screen recorder, video encoder or browser, and it has no dependencies.
