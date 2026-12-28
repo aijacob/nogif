@@ -9,7 +9,7 @@ authors:
     email: aijacob@oldport.ae
     website: https://athuliyjujacob.com
 repository-code: https://github.com/aijacob/nogif
-license: MIT
+license: Apache-2.0
 version: 1.0.0
 date-released: "2026-12-25"
 keywords: [terminal, animated SVG, README, demo, command line, documentation, continuous integration]

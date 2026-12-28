@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/aijacob/nogif/actions/workflows/ci.yml"><img src="https://github.com/aijacob/nogif/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
   <a href="https://www.npmjs.com/package/nogif"><img src="https://img.shields.io/npm/v/nogif?color=8250df" alt="npm version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8250df" alt="MIT licence"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-8250df" alt="Apache 2.0 licence"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/node-20%2B-8250df" alt="Node 20 or newer"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/runtime_dependencies-0-8250df" alt="No runtime dependencies"></a>
 </p>
@@ -417,4 +417,10 @@ npm run demos:check  # fail if any of them is out of date
 
 ## Licence
 
-[MIT](LICENSE). Made by [Athul Iyju Jacob](https://athuliyjujacob.com) at Old Port.
+[Apache 2.0](LICENSE). Made by [Athul Iyju Jacob](https://athuliyjujacob.com) at Old Port.
+
+**Using nogif in your own project?** If you share it or something built on it, keep the [NOTICE](https://github.com/aijacob/nogif/blob/main/NOTICE) file with it, as the licence asks. A visible credit is optional and always welcome:
+
+```md
+[![Made with nogif](https://img.shields.io/badge/made_with-nogif-8250df)](https://github.com/aijacob/nogif)
+```
