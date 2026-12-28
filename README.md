@@ -380,7 +380,7 @@ Not once you say so. `@volatile durations` covers values such as `1.2s` and `340
 <details>
 <summary><b>Does it hide passwords and API keys?</b></summary>
 
-The path of your home folder becomes `~`. Common key formats (GitHub, npm, AWS, Slack and similar tokens) and values next to names such as `password`, `token` or `api_key` become dots. This covers the commands as they are typed as well as what they print. `@replace` in a tape hides anything else. `--no-redact` turns it all off. It is a safety net, not a guarantee, so still look at the picture before you publish it.
+The path of your home folder becomes `~`. Common key formats (GitHub, GitLab, npm, AWS, Stripe, Slack and similar tokens), passwords inside addresses such as `postgres://user:password@host`, authorization headers, and values next to names such as `password`, `token` or `api_key` become dots. This covers the commands as they are typed as well as what they print. `@replace` in a tape hides anything else. `--no-redact` turns it all off. It is a safety net, not a guarantee, so still look at the picture before you publish it.
 
 </details>
 

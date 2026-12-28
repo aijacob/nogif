@@ -10,8 +10,15 @@ const SECRETS = [
   /\bgh[pousr]_[A-Za-z0-9]{30,}\b/g,
   /\bgithub_pat_[A-Za-z0-9_]{40,}\b/g,
   /\bsk-[A-Za-z0-9_-]{20,}\b/g,
-  /\bAKIA[0-9A-Z]{16}\b/g,
+  /\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}\b/g,
+  /\bwhsec_[A-Za-z0-9+/]{20,}/g,
+  /\bglpat-[A-Za-z0-9_-]{20,}/g,
+  /\bhf_[A-Za-z0-9]{30,}\b/g,
+  /\bSG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}/g,
+  /\bGOCSPX-[A-Za-z0-9_-]{20,}/g,
+  /\bA(?:KIA|SIA)[0-9A-Z]{16}\b/g,
   /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/g,
+  /\bxapp-[A-Za-z0-9-]{10,}\b/g,
   /\bnpm_[A-Za-z0-9]{30,}\b/g,
   /\bAIza[0-9A-Za-z_-]{30,}\b/g,
   /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{6,}\b/g,
@@ -19,6 +26,17 @@ const SECRETS = [
 
 // name = value pairs where the name says the value is secret
 const NAMED = /\b((?:[A-Za-z0-9]+[_-])*(?:password|passwd|secret|token|api[_-]?key|apikey|access[_-]?key|private[_-]?key)\b["']?\s*[=:]\s*["']?)([^\s"'\x1b,;]{6,})/gi;
+
+// Secrets known by what stands in front of them. That part stays readable.
+const AFTER = [
+  // the password in scheme://user:password@host
+  /\b([a-z][a-z0-9+.-]{0,30}:\/\/[^\s/:@"'\x1b]*:)(?![$<{])[^\s/@"'\x1b]+(?=@)/gi,
+  // the header that signs a request, and a bearer token on its own
+  /\b(authorization["']?\s*[:=]\s*["']?(?:bearer|basic|token)\s+)(?![$<{])[^\s"'\x1b,;]{8,}/gi,
+  /\b(bearer\s+)(?=[A-Za-z._~+/-]*\d)[A-Za-z0-9._~+/=-]{16,}/gi,
+  // the private end of a Slack webhook address
+  /\b(hooks\.slack\.com\/(?:services|workflows|triggers)\/)[A-Za-z0-9/_-]{10,}/g,
+];
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -30,6 +48,7 @@ export function defaultRules({ home = os.homedir() } = {}) {
     for (const v of variants) rules.push({ re: new RegExp(escapeRe(v), process.platform === 'win32' ? 'gi' : 'g'), to: '~' });
   }
   for (const re of SECRETS) rules.push({ re, to: MASK });
+  for (const re of AFTER) rules.push({ re, to: (m, before) => before + MASK });
   rules.push({ re: NAMED, to: (m, name) => name + MASK });
   return rules;
 }
