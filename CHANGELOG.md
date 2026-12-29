@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The licence is now Apache 2.0 instead of MIT, with a NOTICE file that credits Athul Iyju Jacob. Versions already released stay under MIT.
 - More private details are hidden by default: Stripe, GitLab, Hugging Face, SendGrid and Google client keys, temporary AWS keys, Slack app tokens and webhook addresses, passwords inside addresses, and the key in an `Authorization` header.
 
 ## 1.0.0
